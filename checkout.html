@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Coffee Break</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #f5f1eb;
+        color: #4e3b2a;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    header {
+        background-color: #3b2a1e;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    nav ul li a {
+        color: #f5f1eb;
+        text-decoration: none;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #c7a17a;
+        border-bottom: 2px solid #c7a17a;
+    }
+
+    /* Mobile Toggle Menu */
+    .hamburger, .sidebar, .overlay, .close-btn { display: none; }
+
+    @media (max-width: 768px) {
+        nav ul { display: none; }
+        .hamburger {
+            display: block;
+            position: fixed;
+            top: 20px; right: 20px;
+            font-size: 2rem;
+            background: #3b2a1e;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 50%;
+            z-index: 1001;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        .sidebar {
+            display: block;
+            position: fixed;
+            top: 0; right: -300px;
+            width: 300px; height: 100vh;
+            background: #3b2a1e;
+            transition: right 0.4s ease;
+            z-index: 1000;
+            padding-top: 90px;
+        }
+        .sidebar.active { right: 0; }
+        .close-btn {
+            display: block;
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+        }
+        .sidebar ul li {
+            padding: 18px 30px;
+            border-bottom: 1px solid #4e3b2a;
+        }
+        .sidebar ul li a {
+            color: #f5f1eb;
+            text-decoration: none;
+            font-size: 1.3rem;
+        }
+        .overlay {
+            display: block;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+    }
+
+    /* Checkout Container */
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+        padding: 40px 20px;
+    }
+
+    .box {
+        background: #3b2a1e;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        color: white;
+        width: 100%;
+        max-width: 480px;
+        text-align: center;
+    }
+
+    .box h2 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        color: #f5f1eb;
+    }
+
+    .box label {
+        display: block;
+        text-align: left;
+        margin: 18px 0 8px;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .box input,
+    .box select {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        background-color: #f5f1eb;
+        color: #4e3b2a;
+        margin-bottom: 15px;
+    }
+
+    .box select {
+        height: 50px;
+        cursor: pointer;
+    }
+
+    .box button {
+        background: linear-gradient(135deg, #c7a17a, #b58963);
+        color: white;
+        border: none;
+        padding: 16px 40px;
+        border-radius: 50px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: all 0.3s;
+        box-shadow: 0 8px 20px rgba(199, 161, 122, 0.4);
+    }
+
+    .box button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 25px rgba(199, 161, 122, 0.5);
+    }
+
+    /* Success Popup */
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        background: white;
+        padding: 50px;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        text-align: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s ease;
+    }
+
+    .popup.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup i {
+        font-size: 5rem;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+
+    .popup h3 {
+        color: #4e3b2a;
+        font-size: 2rem;
+        margin-bottom: 15px;
+    }
+
+    .popup p {
+        color: #666;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+
+    .popup button {
+        background: #c7a17a;
+        color: white;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        cursor: pointer;
+    }
+
+    footer {
+        background-color: #291a0e;
+        color: #f5f1eb;
+        text-align: center;
+        padding: 30px 0;
+        margin-top: 60px;
+    }
+
+    footer a { color: #f5f1eb; text-decoration: none; }
+    footer a:hover { color: #c7a17a; }
+
+    @media (max-width: 480px) {
+        .box { padding: 30px 20px; margin: 20px; }
+        .box h2 { font-size: 2rem; }
+        .popup { padding: 30px; }
+        .popup i { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu -->
+  <div class="hamburger"><i class="fas fa-bars"></i></div>
+  <div class="sidebar">
+    <div class="close-btn">×</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="menu.html">View Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactForm.html">Contact Us</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+      <li><a href="FAQ.html">FAQs</a></li>
+      <li><a href="livechat.html">Live Chat</a></li>
+    </ul>
+  </div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">View Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactForm.html">Contact Us</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Checkout Form -->
+  <div class="container">
+    <div class="box">
+      <h2>Checkout</h2>
+      <form id="checkoutForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="address">Delivery Address</label>
+        <input type="text" id="address" name="address" placeholder="Enter your delivery address" required>
+
+        <label for="payment">Payment Method</label>
+        <select id="payment" name="payment" required>
+          <option value="" disabled selected>Select payment method</option>
+          <option value="credit-card">Credit Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="cash-on-delivery">Cash on Delivery</option>
+        </select>
+
+        <button type="submit">Confirm & Pay</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="popup" id="successPopup">
+    <i class="fas fa-check-circle"></i>
+    <h3>Order Confirmed!</h3>
+    <p>Thank you for your purchase!<br>Your coffee is on the way</p>
+    <button onclick="window.location.href='thankYou.html'">Go to Thank You Page</button>
+  </div>
+
+  <footer>
+    <p><a href="FAQ.html">FAQs</a> | <a href="livechat.html">Live Chat</a></p>
+    <p>&copy; 2025 Coffee Break. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu
+    document.querySelector('.hamburger').onclick = () => {
+      document.querySelector('.sidebar').classList.add('active');
+      document.querySelector('.overlay').classList.add('active');
+    };
+    document.querySelector('.close-btn').onclick = 
+    document.querySelector('.overlay').onclick = () => {
+      document.querySelector('.sidebar').classList.remove('active');
+      document.querySelector('.overlay').classList.remove('active');
+    };
+
+    // Checkout Submit
+    document.getElementById('checkoutForm').onsubmit = function(e) {
+      e.preventDefault();
+      document.getElementById('successPopup').classList.add('active');
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+/* ============= BASE STYLES (Aapka original) ============= */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f1eb;
+    color: #4e3b2a;
+    overflow-x: hidden;
+}
+
+header {
+    background-color: #3b2a1e;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: #f5f1eb;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #c7a17a;
+    border-bottom: 2px solid #c7a17a;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    padding: 100px 20px;
+    background-color: #4e3b2a;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin: 0 0 20px 0;
+}
+
+.hero-content p {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+}
+
+.btn {
+    padding: 14px 32px;
+    background-color: #c7a17a;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #b58963;
+}
+
+.hero-image {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+}
+
+/* Features */
+.features {
+    padding: 60px 20px;
+    background-color: #3b2a1e;
+    color: white;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.feature-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 80px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-box {
+    max-width: 250px;
+}
+
+.feature-box img {
+    width: 100px;
+    margin-bottom: 20px;
+}
+
+.feature-box h3 {
+    font-size: 1.5rem;
+    margin: 15px 0;
+}
+
+/* Footer */
+footer {
+    background-color: #291a0e;
+    color: #f5f1eb;
+    text-align: center;
+    padding: 30px 0;
+    font-size: 1rem;
+}
+
+footer a {
+    color: #f5f1eb;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #c7a17a;
+}
+
+/* ============= MOBILE MENU (Hamburger + Sidebar) ============= */
+.hamburger {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    color: white;
+    background-color: #3b2a1e;
+    padding: 10px 15px;
+    border-radius: 50%;
+    z-index: 1001;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background-color: #3b2a1e;
+    transition: 0.4s ease;
+    z-index: 1000;
+    padding-top: 80px;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 15px 30px;
+    border-bottom: 1px solid #4e3b2a;
+}
+
+.sidebar ul li a {
+    color: #f5f1eb;
+    text-decoration: none;
+    font-size: 1.3rem;
+}
+
+.sidebar ul li a:hover {
+    color: #c7a17a;
+}
+
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============= RESPONSIVE ============= */
+@media (max-width: 768px) {
+    .nav-desktop {
+        display: none !important;
+    }
+
+    .hamburger {
+        display: block !important;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+
+    .feature-container {
+        gap: 40px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .feature-box {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        font-size: 1.1rem;
+    }
+}

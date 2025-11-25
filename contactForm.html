@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Coffee Break</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f1eb;
+        color: #4e3b2a;
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    header {
+        background-color: #3b2a1e;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    nav ul li a {
+        color: #f5f1eb;
+        text-decoration: none;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #c7a17a;
+        border-bottom: 2px solid #c7a17a;
+    }
+
+    /* Mobile Toggle Menu */
+    .hamburger, .sidebar, .overlay, .close-btn { display: none; }
+
+    @media (max-width: 768px) {
+        nav ul { display: none; }
+        .hamburger {
+            display: block;
+            position: fixed;
+            top: 20px; right: 20px;
+            font-size: 2rem;
+            background: #3b2a1e;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 50%;
+            z-index: 1001;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        .sidebar {
+            display: block;
+            position: fixed;
+            top: 0; right: -300px;
+            width: 300px; height: 100vh;
+            background: #3b2a1e;
+            transition: right 0.4s ease;
+            z-index: 1000;
+            padding-top: 90px;
+        }
+        .sidebar.active { right: 0; }
+        .close-btn {
+            display: block;
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+        }
+        .sidebar ul li {
+            padding: 18px 30px;
+            border-bottom: 1px solid #4e3b2a;
+        }
+        .sidebar ul li a {
+            color: #f5f1eb;
+            text-decoration: none;
+            font-size: 1.3rem;
+        }
+        .overlay {
+            display: block;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+    }
+
+    /* Contact Form Container */
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+        padding: 40px 20px;
+    }
+
+    .box {
+        background-color: #3b2a1e;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        color: white;
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+    }
+
+    .box h2 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        color: #f5f1eb;
+    }
+
+    .box label {
+        display: block;
+        text-align: left;
+        margin: 15px 0 8px;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .box input,
+    .box textarea {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        background-color: #f5f1eb;
+        color: #4e3b2a;
+    }
+
+    .box textarea {
+        height: 120px;
+        resize: none;
+    }
+
+    .box button {
+        background-color: #c7a17a;
+        color: white;
+        border: none;
+        padding: 14px 30px;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        width: 100%;
+        transition: 0.3s;
+        margin-top: 10px;
+    }
+
+    .box button:hover {
+        background-color: #b58963;
+        transform: translateY(-3px);
+    }
+
+    /* Success Popup */
+    .popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        text-align: center;
+        z-index: 2000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .popup.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .popup i {
+        font-size: 4rem;
+        color: #4CAF50;
+        margin-bottom: 20px;
+    }
+
+    .popup h3 {
+        color: #4e3b2a;
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+
+    .popup p {
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .popup button {
+        background: #c7a17a;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1.1rem;
+    }
+
+    footer {
+        background-color: #291a0e;
+        color: #f5f1eb;
+        text-align: center;
+        padding: 25px 0;
+        margin-top: 50px;
+    }
+
+    footer a { color: #f5f1eb; text-decoration: none; }
+    footer a:hover { color: #c7a17a; }
+
+    @media (max-width: 480px) {
+        .box {
+            padding: 30px 20px;
+            margin: 20px;
+        }
+        .box h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Hamburger -->
+  <div class="hamburger"><i class="fas fa-bars"></i></div>
+
+  <!-- Sidebar Menu -->
+  <div class="sidebar">
+    <div class="close-btn">×</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="menu.html">View Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactForm.html">Contact Us</a></li>
+      <li><a href="checkout.html">Check out</a></li>
+      <li><a href="FAQ.html">FAQs</a></li>
+      <li><a href="livechat.html">Live Chat</a></li>
+    </ul>
+  </div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">View Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactForm.html">Contact Us</a></li>
+        <li><a href="checkout.html">Check out</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contact Form -->
+  <div class="container">
+    <div class="box">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" placeholder="Write your message" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="popup" id="successPopup">
+    <i class="fas fa-check-circle"></i>
+    <h3>Message Sent Successfully!</h3>
+    <p>Thank you for contacting us. We'll get back to you soon!</p>
+    <button onclick="document.getElementById('successPopup').classList.remove('active')">Close</button>
+  </div>
+
+  <footer>
+    <p><a href="FAQ.html">FAQs</a> | <a href="livechat.html">Live Chat</a></p>
+    <p>&copy; 2025 Coffee Break. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.hamburger').onclick = () => {
+      document.querySelector('.sidebar').classList.add('active');
+      document.querySelector('.overlay').classList.add('active');
+    };
+    document.querySelector('.close-btn').onclick = 
+    document.querySelector('.overlay').onclick = () => {
+      document.querySelector('.sidebar').classList.remove('active');
+      document.querySelector('.overlay').classList.remove('active');
+    };
+
+    // Form Submit + Success Popup
+    document.getElementById('contactForm').onsubmit = function(e) {
+      e.preventDefault();
+      
+      // Show success popup
+      document.getElementById('successPopup').classList.add('active');
+      
+      // Reset form
+      this.reset();
+    };
+  </script>
+</body>
+</html>

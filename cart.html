@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Coffee Break</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ... (CSS is unchanged from original and is correct) ... */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial; background: #f5f1eb; padding-top: 100px; }
+    header { background: #3b2a1e; padding: 30px 0; position: fixed; width: 100%; top: 0; z-index: 1000; text-align: center; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 40px; align-items: center; }
+    nav ul li a { color: #f5f1eb; text-decoration: none; font-size: 16px; }
+    nav ul li a:hover { color: #c7a17a; border-bottom: 2px solid #c7a17a; }
+    .cart-link { position: relative; font-size: 1.8rem; color: #f5f1eb; }
+    .cart-count { position: absolute; top: -12px; right: -12px; background: #c7a17a; color: white; font-size: 0.9rem; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .cart-container { max-width: 900px; margin: 50px auto; background: white; border-radius: 25px; padding: 40px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+    h1 { text-align: center; color: #3b2a1e; margin-bottom: 30px; font-size: 2.5rem; }
+    .cart-item { display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid #eee; font-size: 1.3rem; }
+    .total { font-size: 2rem; font-weight: bold; text-align: right; margin: 30px 0; color: #c7a17a; }
+    .checkout-btn { background: #c7a17a; color: white; padding: 18px 60px; border: none; border-radius: 50px; font-size: 1.4rem; cursor: pointer; float: right; box-shadow: 0 8px 20px rgba(199,161,122,0.4); }
+    .checkout-btn:hover { background: #b58963; }
+    .empty { text-align: center; padding: 100px 20px; font-size: 1.8rem; color: #888; }
+    footer { background: #291a0e; color: #f5f1eb; text-align: center; padding: 30px 0; }
+    footer a { color: #f5f1eb; text-decoration: none; }
+    footer a:hover { color: #c7a17a; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">View Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactForm.html">Contact Us</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="cart-container">
+    <h1>Your Cart</h1>
+    <div id="cart-items"></div>
+    <div class="total">Total: $<span id="total-price">0.00</span></div>
+    <button class="checkout-btn" onclick="location.href='checkout.html'">Proceed to Checkout</button>
+    <div style="clear:both;"></div>
+  </div>
+
+  <footer>
+    <p><a href="FAQ.html">FAQs</a> | <a href="livechat.html">Live Chat</a></p>
+    <p>&copy; 2025 Coffee Break. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Read cart data from localStorage using the same key
+    const cart = JSON.parse(localStorage.getItem('coffee_cart')) || [];
+    const itemsDiv = document.getElementById('cart-items');
+    const totalSpan = document.getElementById('total-price');
+    let total = 0;
+
+    if (cart.length === 0) {
+      itemsDiv.innerHTML = '<p class="empty">Your cart is empty!<br>Add some delicious coffee</p>';
+    } else {
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        itemsDiv.innerHTML += `
+          <div class="cart-item">
+            <span>${item.name} × ${item.quantity}</span>
+            <span>$${(item.price * item.quantity).toFixed(2)}</span>
+          </div>`;
+      });
+    }
+    totalSpan.textContent = total.toFixed(2);
+    // Update header cart count
+    document.getElementById('cart-count').textContent = cart.reduce((s,i)=>s+i.quantity,0);
+  </script>
+</body>
+</html>

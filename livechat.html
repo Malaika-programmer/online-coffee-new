@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Chat Support - Coffee Break</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Arial', sans-serif;
+        background-color: #4e3b2a;
+        color: #f5f1eb;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    header {
+        background-color: #3b2a1e;
+        padding: 30px 0;
+        text-align: center;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    nav ul li a {
+        color: #f5f1eb;
+        text-decoration: none;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #c7a17a;
+        border-bottom: 2px solid #c7a17a;
+    }
+
+    /* Mobile Menu (same as before) */
+    .hamburger, .sidebar, .overlay, .close-btn { display: none; }
+
+    @media (max-width: 768px) {
+        nav ul { display: none; }
+        .hamburger {
+            display: block;
+            position: fixed;
+            top: 20px; right: 20px;
+            font-size: 2rem;
+            background: #3b2a1e;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 50%;
+            z-index: 1001;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+        .sidebar {
+            display: block;
+            position: fixed;
+            top: 0; right: -300px;
+            width: 300px; height: 100vh;
+            background: #3b2a1e;
+            transition: 0.4s ease;
+            z-index: 1000;
+            padding-top: 90px;
+        }
+        .sidebar.active { right: 0; }
+        .close-btn {
+            display: block;
+            position: absolute;
+            top: 20px; right: 25px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+        }
+        .sidebar ul li {
+            padding: 18px 30px;
+            border-bottom: 1px solid #4e3b2a;
+        }
+        .sidebar ul li a {
+            color: #f5f1eb;
+            text-decoration: none;
+            font-size: 1.3rem;
+        }
+        .overlay {
+            display: block;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .overlay.active { opacity: 1; visibility: visible; }
+    }
+
+    /* Live Chat Section */
+    .chat-container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .chat-header {
+        background: linear-gradient(135deg, #3b2a1e, #8b5e3c);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    .chat-body {
+        height: 500px;
+        padding: 20px;
+        background: #f9f9f9;
+        overflow-y: auto;
+        color: #333;
+    }
+
+    .message {
+        margin: 15px 0;
+        padding: 12px 18px;
+        border-radius: 18px;
+        max-width: 75%;
+        line-height: 1.5;
+    }
+
+    .user-message {
+        background: #c7a17a;
+        color: white;
+        margin-left: auto;
+        border-bottom-right-radius: 5px;
+    }
+
+    .agent-message {
+        background: #e0e0e0;
+        color: #333;
+        margin-right: auto;
+        border-bottom-left-radius: 5px;
+    }
+
+    .chat-footer {
+        padding: 15px;
+        background: #fff;
+        border-top: 1px solid #ddd;
+        display: flex;
+        gap: 10px;
+    }
+
+    #chat-input {
+        flex: 1;
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 30px;
+        font-size: 1rem;
+        outline: none;
+    }
+
+    #send-btn {
+        background: #c7a17a;
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.4rem;
+        transition: 0.3s;
+    }
+
+    #send-btn:hover {
+        background: #b58963;
+        transform: scale(1.1);
+    }
+
+    footer {
+        background-color: #291a0e;
+        color: #f5f1eb;
+        text-align: center;
+        padding: 25px 0;
+        margin-top: 50px;
+    }
+
+    footer a { color: #f5f1eb; text-decoration: none; }
+    footer a:hover { color: #c7a17a; }
+
+    @media (max-width: 768px) {
+        .chat-container { margin: 20px 10px; }
+        .chat-body { height: 400px; }
+        .chat-header { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu -->
+  <div class="hamburger"><i class="fas fa-bars"></i></div>
+  <div class="sidebar">
+    <div class="close-btn">×</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="menu.html">View Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactForm.html">Contact Us</a></li>
+      <li><a href="checkout.html">Check out</a></li>
+      <li><a href="FAQ.html">FAQs</a></li>
+      <li><a href="livechat.html">Live Chat</a></li>
+    </ul>
+  </div>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">View Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactForm.html">Contact Us</a></li>
+        <li><a href="checkout.html">Check out</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Live Chat Interface -->
+  <div class="chat-container">
+    <div class="chat-header">
+      Live Chat Support
+      <div style="font-size:0.9rem; margin-top:8px; opacity:0.9;">
+        We typically reply in a few minutes
+      </div>
+    </div>
+
+    <div class="chat-body" id="chat-body">
+      <div class="agent-message">
+        <strong>Support Agent:</strong> Hello! Welcome to Coffee Break ☕ How can I help you today?
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off">
+      <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <footer>
+    <p><a href="FAQ.html">FAQs</a>
+    <p>&copy; 2025 Coffee Break. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.hamburger').onclick = () => {
+      document.querySelector('.sidebar').classList.add('active');
+      document.querySelector('.overlay').classList.add('active');
+    };
+    document.querySelector('.close-btn').onclick = 
+    document.querySelector('.overlay').onclick = () => {
+      document.querySelector('.sidebar').classList.remove('active');
+      document.querySelector('.overlay').classList.remove('active');
+    };
+
+    // Live Chat Functionality
+    const chatBody = document.getElementById('chat-body');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function addMessage(text, type) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', type === 'user' ? 'user-message' : 'agent-message');
+      msg.innerHTML = type === 'user' ? text : `<strong>Support:</strong> ${text}`;
+      chatBody.appendChild(msg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      chatInput.value = '';
+
+      // Simulated agent reply
+      setTimeout(() => {
+        const replies = [
+          "Thank you for your message! Our team will get back to you soon.",
+          "We're preparing your coffee with love ☕",
+          "Your order is confirmed! Estimated delivery: 30-45 mins.",
+          "Yes, we do offer sugar-free and vegan options!",
+          "You can track your order in the 'My Orders' section."
+        ];
+        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+        addMessage(randomReply, 'agent');
+      }, 1000);
+    }
+
+    sendBtn.onclick = sendMessage;
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Break - Menu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ... (CSS is unchanged from original and is correct) ... */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Arial', sans-serif; background: #f5f1eb; color: #4e3b2a; overflow-x: hidden; }
+    header { background: #3b2a1e; padding: 30px 0; position: fixed; width: 100%; top: 0; z-index: 1000; text-align: center; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 40px; align-items: center; flex-wrap: wrap; }
+    nav ul li a { color: #f5f1eb; text-decoration: none; font-size: 16px; transition: 0.3s; }
+    nav ul li a:hover { color: #c7a17a; border-bottom: 2px solid #c7a17a; }
+    .cart-link { position: relative; font-size: 1.8rem; color: #f5f1eb; }
+    .cart-count { position: absolute; top: -12px; right: -12px; background: #c7a17a; color: white; font-size: 0.9rem; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .hamburger { display: none; position: fixed; top: 20px; right: 20px; font-size: 2rem; background: #3b2a1e; color: white; padding: 12px 16px; border-radius: 50%; z-index: 1001; cursor: pointer; box-shadow: 0 0 15px rgba(0,0,0,0.6); }
+    .sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: #3b2a1e; transition: 0.4s ease; z-index: 1000; padding-top: 90px; }
+    .sidebar.active { right: 0; }
+    .close-btn { position: absolute; top: 20px; right: 25px; font-size: 3rem; color: white; cursor: pointer; }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 999; opacity: 0; visibility: hidden; transition: 0.3s; }
+    .overlay.active { opacity: 1; visibility: visible; }
+    @media (max-width: 768px) { nav ul { display: none; } .hamburger { display: block; } }
+    .menu-l { background: #4e3b2a; padding: 120px 20px 80px; text-align: center; color: white; }
+    .menu-heading { display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 50px; flex-wrap: wrap; }
+    .menu-heading img { width: 100px; height: auto; }
+    .menu-heading h2 { font-size: 36px; color: #f5f1eb; }
+    .menu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; padding: 0 20px; max-width: 1600px; margin: 0 auto; }
+    .menu-item { background: #fff; border-radius: 25px; padding: 20px; text-align: center; border: 1px solid #ddd; transition: transform 0.3s; color: #000; }
+    .menu-item:hover { transform: scale(1.05); }
+    .menu-item img { width: 250px; height: 400px; object-fit: cover; border-radius: 15px; margin-bottom: 15px; }
+    .menu-item h3 { font-size: 1.4rem; margin: 10px 0; }
+    .add-to-cart { background: #3b2a1e; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 1rem; margin-top: 10px; transition: 0.3s; }
+    .add-to-cart:hover { background: #c7a17a; }
+    footer { background: #291a0e; color: #f5f1eb; text-align: center; padding: 25px 0; }
+    footer a { color: #f5f1eb; text-decoration: none; }
+    footer a:hover { color: #c7a17a; }
+  </style>
+</head>
+<body>
+
+  <div class="hamburger"><i class="fas fa-bars"></i></div>
+  <div class="sidebar">
+    <div class="close-btn">×</div>
+    <ul style="list-style:none; padding:0;">
+      <li style="padding:18px 30px; border-bottom:1px solid #4e3b2a;"><a href="home.html" style="color:#f5f1eb; text-decoration:none; font-size:1.3rem;">Home</a></li>
+      <li style="padding:18px 30px; border-bottom:1px solid #4e3b2a;"><a href="menu.html" style="color:#f5f1eb; text-decoration:none; font-size:1.3rem;">View Menu</a></li>
+      <li style="padding:18px 30px; border-bottom:1px solid #4e3b2a;"><a href="about.html" style="color:#f5f1eb; text-decoration:none; font-size:1.3rem;">About Us</a></li>
+      <li style="padding:18px 30px; border-bottom:1px solid #4e3b2a;"><a href="contactForm.html" style="color:#f5f1eb; text-decoration:none; font-size:1.3rem;">Contact Us</a></li>
+      <li style="padding:18px 30px; border-bottom:1px solid #4e3b2a;"><a href="cart.html" style="color:#f5f1eb; text-decoration:none; font-size:1.3rem;">Cart (<span id="mobile-cart-count">0</span>)</a></li>
+      <li style="padding:18px 30px;"><a href="checkout.html" style="color:#f5f1eb; text-decoration:none; font-size:1.3rem;">Checkout</a></li>
+    </ul>
+  </div>
+  <div class="overlay"></div>
+
+  <header>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">View Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contactForm.html">Contact Us</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="menu-l">
+    <div class="menu-heading">
+      <img src="/images/imgg.png" alt="" class="side-image-left">
+      <h2><b>Our Menu</b></h2>
+      <img src="/images/coffee-icon.png" alt="" class="side-image-right">
+    </div>
+
+    <ul class="menu-list">
+      <li class="menu-item">
+        <img src="/images/Iced Spanish Latte.jpeg" alt="Iced Spanish Latte">
+        <h3>Iced Spanish Latte</h3>
+        <p>A refreshing mix of milk and espresso</p>
+        <p>Price: $3.50</p>
+        <button class="add-to-cart" data-name="Iced Spanish Latte" data-price="3.50">Add to Cart</button>
+      </li>
+      <li class="menu-item">
+        <img src="/images/ice americano.jpeg" alt="Ice Americano">
+        <h3>Ice Americano</h3>
+        <p>Bold espresso over chilled water</p>
+        <p>Price: $2.50</p>
+        <button class="add-to-cart" data-name="Ice Americano" data-price="2.50">Add to Cart</button>
+      </li>
+      <li class="menu-item">
+        <img src="/images/Mocha Coffee.jpeg" alt="Mocha">
+        <h3>Mocha</h3>
+        <p>Chocolatey and rich espresso blend</p>
+        <p>Price: $4.50</p>
+        <button class="add-to-cart" data-name="Mocha" data-price="4.50">Add to Cart</button>
+      </li>
+      <li class="menu-item">
+        <img src="/images/Lavender Honey Iced Coffee.jpeg" alt="Lavender Honey">
+        <h3>Lavender Honey</h3>
+        <p>Floral and lightly sweetened coffee</p>
+        <p>Price: $4.00</p>
+        <button class="add-to-cart" data-name="Lavender Honey" data-price="4.00">Add to Cart</button>
+      </li>
+      <li class="menu-item">
+        <img src="/images/Irish Latte.jpeg" alt="Irish Latte">
+        <h3>Irish Latte</h3>
+        <p>A rich latte with Irish cream flavor</p>
+        <p>Price: $6.25</p>
+        <button class="add-to-cart" data-name="Irish Latte" data-price="6.25">Add to Cart</button>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><a href="FAQ.html">FAQs</a> | <a href="livechat.html">Live Chat</a></p>
+    <p>&copy; 2025 Coffee Break. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    document.querySelector('.hamburger').onclick = () => {
+      document.querySelector('.sidebar').classList.add('active');
+      document.querySelector('.overlay').classList.add('active');
+    };
+    document.querySelector('.close-btn').onclick = document.querySelector('.overlay').onclick = () => {
+      document.querySelector('.sidebar').classList.remove('active');
+      document.querySelector('.overlay').classList.remove('active');
+    };
+
+    // Cart System - MAIN FUNCTION
+    let cart = JSON.parse(localStorage.getItem('coffee_cart')) || []; // Key change: 'cart' to 'coffee_cart' for safety
+    
+    const updateCount = () => {
+      const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-count').textContent = total;
+      document.getElementById('mobile-cart-count').textContent = total;
+    };
+
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-name');
+        const price = parseFloat(btn.getAttribute('data-price'));
+        
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+          existing.quantity++; 
+        } else {
+          cart.push({ name, price, quantity: 1 }); 
+        }
+        
+        // Data ko browser ki memory (localStorage) mein store karna
+        localStorage.setItem('coffee_cart', JSON.stringify(cart));
+        
+        updateCount(); 
+        
+        // Confirmation message
+        alert(name + " has been added to your cart!");
+      });
+    });
+
+    // Page load par count update karna
+    updateCount(); 
+  </script>
+</body>
+</html>

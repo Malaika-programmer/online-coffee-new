@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Coffee Break</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ====================== AAPKA 100% ORIGINAL CSS ====================== */
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f1eb;
+        color: #4e3b2a;
+        overflow-x: hidden;
+    }
+
+    header {
+        background-color: #3b2a1e;
+        color: white;
+        padding: 30px 0;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        margin: 0;
+    }
+
+    nav ul li { margin: 0 20px; }
+
+    nav ul li a {
+        color: #f5f1eb;
+        text-decoration: none;
+        font-size: 16px;
+        transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+        color: #c7a17a;
+        border-bottom: 2px solid #c7a17a;
+    }
+
+    .features {
+        width: 100%;
+        max-width: 1200px;
+        padding: 20px;
+        background-color: #4e3b2a;
+        color: #f5f1eb;
+        text-align: center;
+        margin: 40px auto;
+        border-radius: 15px;
+    }
+
+    .features h2 { font-size: 36px; margin-bottom: 20px; }
+
+    .content p {
+        margin: 10px 0;
+        line-height: 1.6;
+    }
+
+    /* NEW: Meet our Team ke neeche wala paragraph black kar diya */
+    .menu-l p { color: #000 !important; }
+
+    .timeline { position: relative; max-width: 1200px; margin: 40px auto; padding: 20px; }
+
+    .timeline::after {
+        content: '';
+        position: absolute;
+        width: 6px;
+        background: linear-gradient(180deg, #8b5e3c, #4e3b2a);
+        top: 0; bottom: 0; left: 50%;
+        margin-left: -3px;
+        border-radius: 3px;
+    }
+
+    .timeline-item {
+        padding: 10px 40px;
+        position: relative;
+        width: calc(50% - 40px);
+    }
+
+    .timeline-item:nth-child(odd) { left: 0; }
+    .timeline-item:nth-child(even) { left: 50%; }
+
+    .timeline-content {
+        padding: 20px 30px;
+        background: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .timeline-date {
+        position: absolute;
+        width: 70px; height: 70px;
+        background: #8b5e3c;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2em;
+        box-shadow: 0 5px 15px rgba(139, 94, 60, 0.4);
+        z-index: 1;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-date { right: -95px; }
+    .timeline-item:nth-child(even) .timeline-date { left: -95px; }
+
+    .timeline-content::after {
+        content: '';
+        position: absolute;
+        width: 20px; height: 20px;
+        background: white;
+        top: 50%;
+        transform: rotate(45deg) translateY(-50%);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content::after { right: -10px; }
+    .timeline-item:nth-child(even) .timeline-content::after { left: -10px; }
+
+    .menu-l {
+        width: 100%;
+        max-width: 1200px;
+        padding: 40px 20px;
+        margin: 40px auto;
+        background: linear-gradient(135deg, #4e3b2a 0%, #8b5e3c 100%);
+        color: #f5f1eb;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .m {
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 50px;
+        color: #f5f1eb;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .m::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #c7a17a, transparent);
+    }
+
+    .menu-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .menu-item {
+        background: white;
+        border-radius: 15px;
+        padding: 25px 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu-item img {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        border: 4px solid #fff;
+        box-shadow: 0 5px 15px rgba(139, 94, 60, 0.2);
+    }
+
+    .menu-item strong {
+        color: #4e3b2a;
+        font-size: 1.3em;
+        display: block;
+        margin: 10px 0;
+    }
+
+    .social-icons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .social-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #4e3b2a;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+        background: #8b5e3c;
+        transform: translateY(-3px);
+    }
+
+    footer {
+        background-color: #291a0e;
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    footer a { color: #f5f1eb; text-decoration: none; }
+    footer a:hover { color: #c7a17a; }
+
+    /* ====================== RESPONSIVE + TOGGLE MENU ====================== */
+    .hamburger, .sidebar, .overlay, .close-btn { display: none; }
+
+    @media (max-width: 768px) {
+        nav ul { display: none; }
+
+        .hamburger {
+            display: block;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: white;
+            background: #3b2a1e;
+            padding: 10px 15px;
+            border-radius: 50%;
+            z-index: 1001;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            display: block;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: #3b2a1e;
+            transition: right 0.4s ease;
+            z-index: 1000;
+            padding-top: 80px;
+        }
+
+        .sidebar.active { right: 0; }
+
+        .close-btn {
+            display: block;
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 18px 30px;
+            border-bottom: 1px solid #4e3b2a;
+        }
+
+        .sidebar ul li a {
+            color: #f5f1eb;
+            text-decoration: none;
+            font-size: 1.3rem;
+        }
+
+        .overlay {
+            display: block;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        .timeline::after { left: 31px; }
+        .timeline-item { width: 100%; padding-left: 80px; }
+        .timeline-item:nth-child(even) { left: 0 !important; }
+        .timeline-date { left: -39px !important; width: 60px; height: 60px; font-size: 1em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Toggle Menu -->
+  <div class="hamburger"><i class="fas fa-bars"></i></div>
+  <div class="sidebar">
+    <div class="close-btn">×</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="menu.html">View Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactForm.html">Contact Us</a></li>
+      <li><a href="checkout.html">Check out</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </div>
+  <div class="overlay"></div>
+
+  <!-- Original Header -->
+  <header>
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="menu.html">View Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contactForm.html">Contact Us</a></li>
+            <li><a href="checkout.html">Check out</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <main> 
+    <section class="features">
+      <h2>About Us</h2>
+      <div class="content">
+        <p>Welcome to our coffee platform, your ultimate destination for freshly brewed coffee and premium snacks.</p>
+        <p>Since our founding in 2015, we have committed ourselves to creating memorable coffee moments, sourcing ethically produced beans, and delivering joy in every cup.</p>
+      </div>
+    </section>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2015</div>
+        <div class="timeline-content">
+          <h3>Our Beginning</h3>
+          <p><strong>Started with a small cafe serving handcrafted coffee.</strong> From humble beginnings, we set out to create the perfect coffee experience.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2018</div>
+        <div class="timeline-content">
+          <h3>Digital Expansion</h3>
+          <p><strong>Expanded to online orders</strong>, bringing premium coffee directly to homes and offices across the city.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2022</div>
+        <div class="timeline-content">
+          <h3>Mobile Innovation</h3>
+          <p><strong>Launched our mobile app</strong> and celebrated serving our millionth happy customer. A milestone that marks our commitment to excellence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-l">
+      <h3 class="m">Meet our Team</h3>
+      <div class="menu-list">
+        <div class="menu-item">
+          <img src="/images/laiba.jpg" alt="Laiba Shahi">
+          <p><strong>Malaika Azam</strong> Founder & CEO. A visionary coffee enthusiast committed to spreading the joy of exceptional coffee.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="/images/mashaal.jpg" alt="Mashaal">
+          <p><strong>Amna</strong> Head Barista. With over a decade of experience, she ensures every brew is a masterpiece.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="/images/malaika.jpg" alt="Malaika">
+          <p><strong>Nida</strong> Operations Manager. The backbone of our operations, ensuring seamless customer experiences.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="/images/sania.jpg" alt="Sania">
+          <p><strong>Iqra</strong> Customer Success Specialist. Dedicated to creating delightful experiences for every coffee lover.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="/images/sana.jpg" alt="Sana">
+          <p><strong>Sana</strong> Order Tracking Specialist. Ensuring your coffee arrives fresh and on time.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="/images/nida.jpg" alt="Nida">
+          <p><strong>Farhat</strong> Kitchen Manager. Creating the perfect pairings for your coffee experience.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="menu-item">
+          <img src="/images/fareeh.jpg" alt="Fareeha">
+          <p><strong>Fareeha</strong> Order Manager. Coordinating your orders with precision and care.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="fas fa-globe"></i></a>
+            <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+            <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><a href="FAQ.html">FAQS</a></p>
+    <p>&copy; 2025 Coffee Break. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelector('.hamburger').onclick = function() {
+      document.querySelector('.sidebar').classList.add('active');
+      document.querySelector('.overlay').classList.add('active');
+    };
+    document.querySelector('.close-btn').onclick = document.querySelector('.overlay').onclick = function() {
+      document.querySelector('.sidebar').classList.remove('active');
+      document.querySelector('.overlay').classList.remove('active');
+    };
+  </script>
+</body>
+</html>

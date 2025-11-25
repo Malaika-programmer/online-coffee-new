@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Break - Home</title>
+    <link rel="stylesheet" href="/CSS file/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hamburger Button (Mobile Only) -->
+    <div class="hamburger">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Sidebar Menu (Hidden by default) -->
+    <div class="sidebar">
+        <div class="close-btn">&times;</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="menu.html">View Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contactForm.html">Contact Us</a></li>
+            <li><a href="checkout.html">Check out</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <header>
+        <nav>
+            <ul class="nav-desktop">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="menu.html">View Menu</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contactForm.html">Contact Us</a></li>
+                <li><a href="checkout.html">Check out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Brewed for You</h1>
+            <p>Your daily dose of happiness.</p>
+            <a href="orderPage.html">
+                <button class="btn">Order Now</button>
+            </a>
+        </div>
+        <div class="hero-image">
+            <img src="/images/cafe.gif" alt="Animated coffee beans">
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-container">
+            <div class="feature-box">
+                <img src="/images/coffee_delivery.png" alt="Fast Delivery">
+                <h3>Fast Delivery</h3>
+                <p>Get your coffee delivered in minutes.</p>
+            </div>
+            <div class="feature-box">
+                <img src="/images/premium1.png" alt="Premium Coffee">
+                <h3>Premium Quality</h3>
+                <p>We source the best beans for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><a href="FAQ.html">FAQS</a></p>
+        <p>© 2025 Coffee Break. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        const closeBtn = document.querySelector('.close-btn');
+        const overlay = document.querySelector('.overlay');
+
+        hamburger.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+    </script>
+</body>
+</html>
